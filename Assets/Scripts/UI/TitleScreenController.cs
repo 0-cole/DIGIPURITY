@@ -42,15 +42,15 @@ namespace DigiPurity.UI
         {
             Main,
             Controls,
-            Settings
+            Settings,
+            SoundTest
         }
 
         [Header("Cinematic Intro Sequence")]
         [Tooltip("Enable VHS TV turn-on and typing sequence on startup.")]
         [SerializeField] private bool enableIntroSequence = true;
-        [SerializeField] private float tvPowerDuration = 1.85f;
+        [SerializeField] private float tvPowerDuration = 2.65f;
         [SerializeField] private float preProtocolDuration = 1.6f;
-        [SerializeField] private float protocolDuration = 2.8f;
         [SerializeField] private float preTypingDuration = 0.4f;
         [SerializeField] private float letterTypeInterval = 0.32f;
         [SerializeField] private float hoverPauseDuration = 0.75f;
@@ -94,7 +94,6 @@ namespace DigiPurity.UI
 
         // Title sequence state
         private const string FullTitle = "DIGIPURITY";
-        private const string ProtocolTitle = "CONSCIOUSNESS DIGITIZATION PROTOCOL";
         private TitlePhase _currentPhase = TitlePhase.TvPowerOn;
         private float _phaseTimer = 0f;
         private int _typedLettersCount = 0;
@@ -104,6 +103,11 @@ namespace DigiPurity.UI
         private float _titleY = 205f; // Starts at center (205), rises to header (36)
         private float _compressT = 0f; // 0 = wide typed letters, 1 = compressed dual-font lockup
         private float _menuActiveTimer = 0f; // Tracks time after menu buttons appear for Asriel sway delay
+
+        // Techy Terminal Protocol sequence state
+        private readonly System.Collections.Generic.List<string> _protocolLines = new System.Collections.Generic.List<string>();
+        private Coroutine _protocolRoutine;
+        private bool _protocolStarted = false;
 
         // VHS / CRT TV visual state
         private float _tvBeamProgress = 0f;
@@ -117,6 +121,11 @@ namespace DigiPurity.UI
         private int _mainMenuIndex = 0;
         private int _settingsIndex = 0;
         private readonly string[] _mainMenuItems = { "START GAME", "CONTROLS", "SETTINGS", "QUIT" };
+
+        // Secret Sound Test Room state
+        private readonly SoundTestRoom _soundTestRoom = new SoundTestRoom();
+        private string _secretCodeBuffer = string.Empty;
+        private bool _textInputHooked = false;
 
         // Settings variables (persisted via PlayerPrefs)
         private int _masterVol = 100;
@@ -139,6 +148,7 @@ namespace DigiPurity.UI
         private AudioClip _sndMove;
         private AudioClip _sndSelect;
         private AudioClip _sndBack;
+        private AudioClip _sndKeyBlip;
 
         // Textures
         private Texture2D _cyanSoulTex;
@@ -159,6 +169,61 @@ namespace DigiPurity.UI
             EnsureAudioSources();
             EnsureTextures();
             GenerateAudioClips();
+            _soundTestRoom.Initialize(_bgmSource, _sndMove, _sndSelect, _sndBack, _pixelTex, _cyanSoulTex);
+        }
+
+        private void OnEnable()
+        {
+            TryHookTextInput();
+        }
+
+        private void OnDisable()
+        {
+            if (_textInputHooked && Keyboard.current != null)
+            {
+                Keyboard.current.onTextInput -= OnTextInput;
+                _textInputHooked = false;
+            }
+        }
+
+        private void TryHookTextInput()
+        {
+            if (!_textInputHooked && Keyboard.current != null)
+            {
+                Keyboard.current.onTextInput += OnTextInput;
+                _textInputHooked = true;
+            }
+        }
+
+        private void OnTextInput(char ch)
+        {
+            if (_isStartingGame || _currentPhase != TitlePhase.MenuActive || _currentState != MenuState.Main)
+            {
+                return;
+            }
+
+            if (char.IsLetter(ch))
+            {
+                _secretCodeBuffer += char.ToLowerInvariant(ch);
+                if (_secretCodeBuffer.Length > 16)
+                {
+                    _secretCodeBuffer = _secretCodeBuffer.Substring(_secretCodeBuffer.Length - 16);
+                }
+
+                if (_secretCodeBuffer.EndsWith("soundtest", StringComparison.Ordinal))
+                {
+                    _secretCodeBuffer = string.Empty;
+                    OpenSoundTestRoom();
+                }
+            }
+        }
+
+        private void OpenSoundTestRoom()
+        {
+            PlaySfx(_sndSelect);
+            _soundTestRoom.Initialize(_bgmSource, _sndMove, _sndSelect, _sndBack, _pixelTex, _cyanSoulTex);
+            _soundTestRoom.Open();
+            _currentState = MenuState.SoundTest;
         }
 
         private void Start()
@@ -188,11 +253,14 @@ namespace DigiPurity.UI
                 _compressT = 0f;
                 _startupFramesRemaining = 4;
                 _crtAudioTriggered = false;
+                _protocolStarted = false;
+                _protocolLines.Clear();
             }
         }
 
         private void Update()
         {
+            TryHookTextInput();
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.033f);
 
             // Update VHS tracking tape scroll
@@ -273,29 +341,10 @@ namespace DigiPurity.UI
                     break;
 
                 case TitlePhase.ProtocolFlicker:
-                    _phaseTimer += dt;
-
-                    // Protocol text flicker timing:
-                    // 0.0s - 0.35s: rapid random flicker ON
-                    // 0.35s - 2.45s: steady cathode tube hum illumination
-                    // 2.45s - 2.80s: rapid random flicker OUT to black
-                    if (_phaseTimer < 0.35f)
+                    if (!_protocolStarted)
                     {
-                        _protocolAlpha = (UnityEngine.Random.value > 0.3f) ? UnityEngine.Random.Range(0.6f, 1f) : 0f;
-                    }
-                    else if (_phaseTimer < (protocolDuration - 0.35f))
-                    {
-                        _protocolAlpha = 0.92f + (Mathf.Sin(Time.unscaledTime * 50f) * 0.08f);
-                    }
-                    else if (_phaseTimer < protocolDuration)
-                    {
-                        _protocolAlpha = (UnityEngine.Random.value > 0.5f) ? UnityEngine.Random.Range(0.2f, 0.7f) : 0f;
-                    }
-                    else
-                    {
-                        _protocolAlpha = 0f;
-                        _currentPhase = TitlePhase.PreTypingPause;
-                        _phaseTimer = 0f;
+                        _protocolStarted = true;
+                        _protocolRoutine = StartCoroutine(RunProtocolTerminalRoutine());
                     }
                     break;
 
@@ -359,6 +408,85 @@ namespace DigiPurity.UI
             }
         }
 
+        private IEnumerator RunProtocolTerminalRoutine()
+        {
+            _protocolLines.Clear();
+            _protocolAlpha = 1f;
+
+            yield return TypeProtocolLine("> consciousness digitization protocol", 0.062f);
+            yield return new WaitForSecondsRealtime(0.32f);
+            _protocolLines.Add("initiated");
+            PlaySfx(_sndKeyBlip);
+            yield return new WaitForSecondsRealtime(0.5f);
+
+            yield return TypeProtocolLine("> run func: owenpsychconstruct", 0.058f);
+            yield return new WaitForSecondsRealtime(0.28f);
+            yield return TypeProtocolDotsLine("waiting", 0.42f);
+            yield return TypeProtocolDotsLine("waiting", 0.42f);
+            _protocolLines.Add("initialized");
+            PlaySfx(_sndKeyBlip);
+            yield return new WaitForSecondsRealtime(0.5f);
+
+            yield return TypeProtocolLine("> run func: pushtowww", 0.058f);
+            yield return new WaitForSecondsRealtime(0.28f);
+            yield return TypeProtocolDotsLine("pushing", 0.42f);
+            yield return TypeProtocolDotsLine("pushing", 0.42f);
+            _protocolLines.Add("pushed");
+            PlaySfx(_sndKeyBlip);
+            yield return new WaitForSecondsRealtime(0.5f);
+
+            yield return TypeProtocolLine("> close", 0.068f);
+            yield return new WaitForSecondsRealtime(0.32f);
+            _protocolLines.Add("goodbye");
+            PlaySfx(_sndKeyBlip);
+            yield return new WaitForSecondsRealtime(1.0f);
+
+            // Brief CRT flicker out before DIGIPURITY title typing
+            float fadeTimer = 0f;
+            while (fadeTimer < 0.28f)
+            {
+                fadeTimer += Time.unscaledDeltaTime;
+                _protocolAlpha = (UnityEngine.Random.value > 0.45f) ? UnityEngine.Random.Range(0.15f, 0.55f) : 0f;
+                yield return null;
+            }
+
+            _protocolAlpha = 0f;
+            _protocolLines.Clear();
+            _currentPhase = TitlePhase.PreTypingPause;
+            _phaseTimer = 0f;
+            _protocolRoutine = null;
+        }
+
+        private IEnumerator TypeProtocolLine(string fullLine, float charDelay)
+        {
+            int idx = _protocolLines.Count;
+            _protocolLines.Add(string.Empty);
+            for (int i = 1; i <= fullLine.Length; i++)
+            {
+                _protocolLines[idx] = fullLine.Substring(0, i);
+                if (fullLine[i - 1] != ' ')
+                {
+                    PlaySfx(_sndKeyBlip);
+                }
+                float jitter = UnityEngine.Random.Range(0.75f, 1.35f);
+                yield return new WaitForSecondsRealtime(charDelay * jitter);
+            }
+        }
+
+        private IEnumerator TypeProtocolDotsLine(string word, float dotDelay)
+        {
+            int idx = _protocolLines.Count;
+            _protocolLines.Add(word);
+            PlaySfx(_sndKeyBlip);
+            for (int d = 0; d < 3; d++)
+            {
+                yield return new WaitForSecondsRealtime(dotDelay);
+                _protocolLines[idx] += " .";
+                PlaySfx(_sndKeyBlip);
+            }
+            yield return new WaitForSecondsRealtime(0.28f);
+        }
+
         private void TriggerImpact(bool isFinal)
         {
             // Zero screen shake on typing per user mandate (impact audio remains crisp & grounded)
@@ -367,6 +495,12 @@ namespace DigiPurity.UI
 
         private void SkipIntroImmediately()
         {
+            if (_protocolRoutine != null)
+            {
+                StopCoroutine(_protocolRoutine);
+                _protocolRoutine = null;
+            }
+            _protocolLines.Clear();
             _tvBeamProgress = 1f;
             _protocolAlpha = 0f;
             _typedLettersCount = FullTitle.Length;
@@ -467,6 +601,16 @@ namespace DigiPurity.UI
                         _currentState = MenuState.Main;
                         PlaySfx(_sndBack);
                         _inputCooldown = 0.15f;
+                    }
+                    break;
+
+                case MenuState.SoundTest:
+                    float effectiveVol = (bgmVolume * (_musicVol / 100f)) * (_masterVol / 100f);
+                    if (_soundTestRoom.HandleInput(Time.unscaledDeltaTime, PlaySfx, effectiveVol))
+                    {
+                        _currentState = MenuState.Main;
+                        _inputCooldown = 0.18f;
+                        PlayTitleMusic();
                     }
                     break;
             }
@@ -740,6 +884,9 @@ namespace DigiPurity.UI
                             case MenuState.Settings:
                                 DrawSettingsBox();
                                 break;
+                            case MenuState.SoundTest:
+                                _soundTestRoom.Draw(font);
+                                break;
                         }
                     }
                 }
@@ -841,15 +988,18 @@ namespace DigiPurity.UI
             }
             else
             {
-                // Stage 6: Static clicks/dims down into dark VHS channel with brief tracking roll
+                // Stage 6: Static fades out completely to clean black CRT void
                 float dropP = (p - 0.90f) / 0.10f;
-                float staticAlpha = Mathf.Lerp(0.90f, 0.12f, dropP);
-                DrawAnimatedTvStatic(new Rect(0f, 0f, 640f, 480f), staticAlpha);
+                float staticAlpha = Mathf.Lerp(0.90f, 0f, dropP);
+                if (staticAlpha > 0.005f)
+                {
+                    DrawAnimatedTvStatic(new Rect(0f, 0f, 640f, 480f), staticAlpha);
+                }
 
                 // Brief VHS horizontal line tear as channel locks in
                 float tearY = Mathf.Lerp(240f, 480f, dropP);
-                GUI.color = new Color(1f, 1f, 1f, (1f - dropP) * 0.4f);
-                GUI.DrawTexture(new Rect(0f, tearY, 640f, 4f), _pixelTex);
+                GUI.color = new Color(1f, 1f, 1f, (1f - dropP) * 0.25f);
+                GUI.DrawTexture(new Rect(0f, tearY, 640f, 3f), _pixelTex);
             }
 
             // Always apply curved fisheye CRT glass bezel & corner mask on top of the TV opening animation
@@ -874,56 +1024,54 @@ namespace DigiPurity.UI
 
         private void DrawProtocolSplash()
         {
-            if (_protocolAlpha <= 0.01f) return;
+            if (_protocolAlpha <= 0.01f || _protocolLines.Count == 0) return;
 
-            var style = new GUIStyle(GUI.skin.label)
+            var cmdStyle = new GUIStyle(GUI.skin.label)
             {
-                fontSize = 17,
-                fontStyle = FontStyle.Bold,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color(0.3f, 0.95f, 0.9f, _protocolAlpha) } // Glowing cyan CRT terminal
+                fontSize = 15,
+                fontStyle = FontStyle.Normal,
+                alignment = TextAnchor.MiddleLeft,
+                wordWrap = false,
+                normal = { textColor = new Color(0.88f, 0.90f, 0.92f, _protocolAlpha) }
             };
 
-            // Terminal cyber brackets around protocol title
-            string text = $"[ {ProtocolTitle} ]";
-
-            // Subtle glow drop shadow
-            GUI.color = new Color(0.1f, 0.4f, 0.45f, _protocolAlpha * 0.6f);
-            GUI.Label(new Rect(2f, 222f, 640f, 40f), text, style);
-            GUI.color = Color.white;
-            GUI.Label(new Rect(0f, 220f, 640f, 40f), text, style);
-
-            // Sub-indicator
-            var subStyle = new GUIStyle(GUI.skin.label)
+            var outputStyle = new GUIStyle(cmdStyle)
             {
-                fontSize = 11,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color(0.5f, 0.65f, 0.7f, _protocolAlpha * 0.75f) }
+                normal = { textColor = new Color(0.68f, 0.72f, 0.75f, _protocolAlpha * 0.92f) }
             };
-            GUI.Label(new Rect(0f, 255f, 640f, 20f), "SYS_INIT // CH_03 // TAPE_SYNC", subStyle);
+
+            float startY = 76f;
+            float lineH = 26f;
+            bool cursorOn = Mathf.FloorToInt(Time.unscaledTime * 3.5f) % 2 == 0;
+
+            for (int i = 0; i < _protocolLines.Count; i++)
+            {
+                string line = _protocolLines[i];
+                bool isLast = (i == _protocolLines.Count - 1);
+                string display = (isLast && cursorOn) ? (line + "_") : line;
+
+                GUIStyle s = line.StartsWith(">") ? cmdStyle : outputStyle;
+                GUI.Label(new Rect(56f, startY + (i * lineH), 528f, 24f), display, s);
+            }
         }
 
         private void DrawVhsOverlay()
         {
-            // 1. Subtle snowy TV static (quieter during active menus)
-            float staticAlpha = (_currentPhase == TitlePhase.PreProtocolPause || _currentPhase == TitlePhase.PreTypingPause) ? 0.14f : 0.045f;
-            DrawAnimatedTvStatic(new Rect(0f, 0f, 640f, 480f), staticAlpha);
-
-            // 2. Alternating CRT scanlines across 480 lines
-            GUI.color = new Color(0f, 0f, 0f, 0.16f);
+            // 1. Alternating CRT scanlines across 480 lines
+            GUI.color = new Color(0f, 0f, 0f, 0.14f);
             for (int y = 0; y < 480; y += 4)
             {
                 GUI.DrawTexture(new Rect(0f, y, 640f, 2f), _pixelTex);
             }
 
-            // 3. Moving VHS tape tracking noise distortion bar
+            // 2. Soft, subtle VHS tracking sweep
             float trackY = _vhsTrackingY;
-            GUI.color = new Color(1f, 1f, 1f, 0.045f);
-            GUI.DrawTexture(new Rect(0f, trackY, 640f, 12f), _pixelTex);
-            GUI.color = new Color(0f, 0f, 0f, 0.07f);
-            GUI.DrawTexture(new Rect(0f, trackY + 12f, 640f, 4f), _pixelTex);
+            GUI.color = new Color(1f, 1f, 1f, 0.012f);
+            GUI.DrawTexture(new Rect(0f, trackY - 4f, 640f, 22f), _pixelTex);
+            GUI.color = new Color(1f, 1f, 1f, 0.018f);
+            GUI.DrawTexture(new Rect(0f, trackY + 2f, 640f, 10f), _pixelTex);
 
-            // 4. Curved CRT Glass Bezel (fisheye rounded corners & cathode vignette)
+            // 3. Curved CRT Glass Bezel (fisheye rounded corners & cathode vignette)
             DrawCrtBezelOverlay();
 
             GUI.color = Color.white;
@@ -952,12 +1100,14 @@ namespace DigiPurity.UI
                 fontSize = 42,
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color(0.95f, 0.95f, 1f) }
+                normal = { textColor = new Color(0.95f, 0.95f, 1f), background = null },
+                hover = { textColor = new Color(0.95f, 0.95f, 1f), background = null }
             };
 
             var shadowStyle = new GUIStyle(titleStyle)
             {
-                normal = { textColor = new Color(0.12f, 0.35f, 0.45f, 0.7f) }
+                normal = { textColor = new Color(0.12f, 0.35f, 0.45f, 0.7f), background = null },
+                hover = { textColor = new Color(0.12f, 0.35f, 0.45f, 0.7f), background = null }
             };
 
             // Interpolate letter spacing from wide typed spread (52px) down to compressed header (27px)
@@ -1484,9 +1634,10 @@ namespace DigiPurity.UI
             _sndFinalImpact = CreateHeavyImpactTone(0.65f, 150f, 28f);
 
             // Clean Undertale procedural navigation blips
-            _sndMove = CreatePulseTone(440f, 0.045f, 0.25f);
-            _sndSelect = CreateTwoToneChirp(587f, 880f, 0.12f, 0.35f);
-            _sndBack = CreateTwoToneChirp(330f, 220f, 0.08f, 0.3f);
+            _sndMove = CreatePulseTone(440f, 0.045f, 0.16f);
+            _sndSelect = CreateTwoToneChirp(587f, 880f, 0.12f, 0.22f);
+            _sndBack = CreateTwoToneChirp(330f, 220f, 0.08f, 0.20f);
+            _sndKeyBlip = CreatePulseTone(920f, 0.022f, 0.08f);
         }
 
         private AudioClip CreateCrtPowerTone()
@@ -1502,38 +1653,38 @@ namespace DigiPurity.UI
 
                 float sample = 0f;
 
-                // 1. Mechanical TV power switch clack at start (0.00 - 0.04)
+                // 1. Soft mechanical TV power switch clack at start (0.00 - 0.04)
                 if (progress < 0.04f)
                 {
                     float clackEnv = 1f - (progress / 0.04f);
-                    sample += (UnityEngine.Random.value * 2f - 1f) * 0.55f * clackEnv;
-                    sample += Mathf.Sin(2f * Mathf.PI * 110f * t) * 0.45f * clackEnv;
+                    sample += (UnityEngine.Random.value * 2f - 1f) * 0.22f * clackEnv;
+                    sample += Mathf.Sin(2f * Mathf.PI * 110f * t) * 0.18f * clackEnv;
                 }
 
-                // 2. CRT high-voltage tube warmup whine (0.16 - 0.58)
+                // 2. Gentle CRT high-voltage tube warmup hum (0.16 - 0.58)
                 if (progress >= 0.16f && progress < 0.58f)
                 {
                     float p = (progress - 0.16f) / 0.42f;
-                    float whineFreq = Mathf.Lerp(260f, 1850f, Mathf.Pow(p, 0.65f));
-                    sample += Mathf.Sin(2f * Mathf.PI * whineFreq * t) * 0.18f * p;
-                    sample += Mathf.Sin(2f * Mathf.PI * 60f * t) * 0.25f;
+                    float whineFreq = Mathf.Lerp(260f, 1650f, Mathf.Pow(p, 0.65f));
+                    sample += Mathf.Sin(2f * Mathf.PI * whineFreq * t) * 0.06f * p;
+                    sample += Mathf.Sin(2f * Mathf.PI * 60f * t) * 0.09f;
                 }
 
-                // 3. Snowy TV static hiss burst (0.58 - 0.91)
+                // 3. Soft snowy TV static hiss (0.58 - 0.91)
                 if (progress >= 0.58f && progress < 0.91f)
                 {
-                    sample += (UnityEngine.Random.value * 2f - 1f) * 0.24f;
-                    sample += Mathf.Sin(2f * Mathf.PI * 60f * t) * 0.18f;
+                    sample += (UnityEngine.Random.value * 2f - 1f) * 0.085f;
+                    sample += Mathf.Sin(2f * Mathf.PI * 60f * t) * 0.06f;
                 }
 
-                // 4. Clean channel-lock click at 0.91
+                // 4. Soft channel-lock click at 0.91
                 if (progress >= 0.90f && progress < 0.93f)
                 {
                     float lockEnv = 1f - ((progress - 0.90f) / 0.03f);
-                    sample += (UnityEngine.Random.value * 2f - 1f) * 0.35f * lockEnv;
+                    sample += (UnityEngine.Random.value * 2f - 1f) * 0.12f * lockEnv;
                 }
 
-                data[i] = Mathf.Clamp(sample, -1f, 1f);
+                data[i] = Mathf.Clamp(sample * 0.65f, -1f, 1f);
             }
             AudioClip clip = AudioClip.Create("snd_crt_turnon", samples, 1, sampleRate, false);
             clip.SetData(data, 0);
@@ -1556,17 +1707,17 @@ namespace DigiPurity.UI
 
                 // Blend punchy square + sub sine
                 float sine = Mathf.Sin(2f * Mathf.PI * freq * t);
-                float sqr = Mathf.Sign(sine) * 0.3f;
+                float sqr = Mathf.Sign(sine) * 0.25f;
                 float wave = (sine * 0.7f) + sqr;
 
-                // Initial click punch transient
+                // Soft initial click punch transient
                 if (progress < 0.04f)
                 {
-                    float punch = (UnityEngine.Random.value * 2f - 1f) * 0.45f * (1f - progress / 0.04f);
+                    float punch = (UnityEngine.Random.value * 2f - 1f) * 0.18f * (1f - progress / 0.04f);
                     wave += punch;
                 }
 
-                data[i] = Mathf.Clamp(wave * 0.75f * decay, -1f, 1f);
+                data[i] = Mathf.Clamp(wave * 0.32f * decay, -1f, 1f);
             }
             AudioClip clip = AudioClip.Create($"snd_impact_{startFreq}", samples, 1, sampleRate, false);
             clip.SetData(data, 0);
