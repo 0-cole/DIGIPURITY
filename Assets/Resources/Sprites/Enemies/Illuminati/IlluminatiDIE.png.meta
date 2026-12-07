@@ -1,0 +1,795 @@
+fileFormatVersion: 2
+guid: 09203722ac0d9a445a914ada54c318da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7196374872941870659
+    second: IlluminatiDIE_0
+  - first:
+      213: 3139773668189855458
+    second: IlluminatiDIE_1
+  - first:
+      213: -5105740932584253918
+    second: IlluminatiDIE_2
+  - first:
+      213: -5631770915933030958
+    second: IlluminatiDIE_3
+  - first:
+      213: -5083542471543081091
+    second: IlluminatiDIE_4
+  - first:
+      213: 5748354253234414224
+    second: IlluminatiDIE_5
+  - first:
+      213: -4524210435857948765
+    second: IlluminatiDIE_6
+  - first:
+      213: 5884132617811349642
+    second: IlluminatiDIE_7
+  - first:
+      213: 2120331896839928257
+    second: IlluminatiDIE_8
+  - first:
+      213: 6515742920285827827
+    second: IlluminatiDIE_9
+  - first:
+      213: -2751729537969348192
+    second: IlluminatiDIE_10
+  - first:
+      213: -2112881166449846973
+    second: IlluminatiDIE_11
+  - first:
+      213: 2484799621398027909
+    second: IlluminatiDIE_12
+  - first:
+      213: 8137162759577430655
+    second: IlluminatiDIE_13
+  - first:
+      213: 5185709824942454468
+    second: IlluminatiDIE_14
+  - first:
+      213: -6864024891740869826
+    second: IlluminatiDIE_15
+  - first:
+      213: -5665286121548571132
+    second: IlluminatiDIE_16
+  - first:
+      213: 4134718172474108766
+    second: IlluminatiDIE_17
+  - first:
+      213: 8182445457355672269
+    second: IlluminatiDIE_18
+  - first:
+      213: -8600493998395029890
+    second: IlluminatiDIE_19
+  - first:
+      213: 8767240820007942439
+    second: IlluminatiDIE_20
+  - first:
+      213: 4963212366004323150
+    second: IlluminatiDIE_21
+  - first:
+      213: -4900082628709910682
+    second: IlluminatiDIE_22
+  - first:
+      213: 6276587471060307974
+    second: IlluminatiDIE_23
+  - first:
+      213: 8737813455608715536
+    second: IlluminatiDIE_24
+  - first:
+      213: -1710501674545095395
+    second: IlluminatiDIE_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IlluminatiDIE_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e3f34a1d8aed360800000000000000
+      internalID: 7196374872941870659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 2
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eed4971487b29b20800000000000000
+      internalID: 3139773668189855458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_2
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 2
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226d4265ca3c429b0800000000000000
+      internalID: -5105740932584253918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_3
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 3
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d57f6bb03ee7d1b0800000000000000
+      internalID: -5631770915933030958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_4
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 5
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77301f4e01a379b0800000000000000
+      internalID: -5083542471543081091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092a42bbcb146cf40800000000000000
+      internalID: 5748354253234414224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_6
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af52913496c631c0800000000000000
+      internalID: -4524210435857948765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_7
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 2
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a805fefb073a8a150800000000000000
+      internalID: 5884132617811349642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_8
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 2
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9f21d40aeec6d10800000000000000
+      internalID: 2120331896839928257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_9
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f237630aa19c6a50800000000000000
+      internalID: 6515742920285827827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_10
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a123638094efc9d0800000000000000
+      internalID: -2751729537969348192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_11
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345d42d06c98da2e0800000000000000
+      internalID: -2112881166449846973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_12
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e54733718cb7220800000000000000
+      internalID: 2484799621398027909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_13
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a6624da620de070800000000000000
+      internalID: 8137162759577430655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_14
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6b2f75c9757f740800000000000000
+      internalID: 5185709824942454468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_15
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 1
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ba8566ab51eb0a0800000000000000
+      internalID: -6864024891740869826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_16
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 0
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e9526d94cd061b0800000000000000
+      internalID: -5665286121548571132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_17
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 0
+        width: 38
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5bebac6548716930800000000000000
+      internalID: 4134718172474108766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_18
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca81bf7ac2ed8170800000000000000
+      internalID: 8182445457355672269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_19
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7609cc9648e4a880800000000000000
+      internalID: -8600493998395029890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_20
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 21
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729b0e0331f7ba970800000000000000
+      internalID: 8767240820007942439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_21
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 9
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e438384c95fd0e440800000000000000
+      internalID: 4963212366004323150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_22
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 6
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667fea99fc86ffbb0800000000000000
+      internalID: -4900082628709910682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_23
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 2
+        width: 48
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6009736dc0bea1750800000000000000
+      internalID: 6276587471060307974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_24
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 2
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0199f2ffa03f24970800000000000000
+      internalID: 8737813455608715536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IlluminatiDIE_25
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 5
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d57052ac31348e0800000000000000
+      internalID: -1710501674545095395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IlluminatiDIE_0: 7196374872941870659
+      IlluminatiDIE_1: 3139773668189855458
+      IlluminatiDIE_10: -2751729537969348192
+      IlluminatiDIE_11: -2112881166449846973
+      IlluminatiDIE_12: 2484799621398027909
+      IlluminatiDIE_13: 8137162759577430655
+      IlluminatiDIE_14: 5185709824942454468
+      IlluminatiDIE_15: -6864024891740869826
+      IlluminatiDIE_16: -5665286121548571132
+      IlluminatiDIE_17: 4134718172474108766
+      IlluminatiDIE_18: 8182445457355672269
+      IlluminatiDIE_19: -8600493998395029890
+      IlluminatiDIE_2: -5105740932584253918
+      IlluminatiDIE_20: 8767240820007942439
+      IlluminatiDIE_21: 4963212366004323150
+      IlluminatiDIE_22: -4900082628709910682
+      IlluminatiDIE_23: 6276587471060307974
+      IlluminatiDIE_24: 8737813455608715536
+      IlluminatiDIE_25: -1710501674545095395
+      IlluminatiDIE_3: -5631770915933030958
+      IlluminatiDIE_4: -5083542471543081091
+      IlluminatiDIE_5: 5748354253234414224
+      IlluminatiDIE_6: -4524210435857948765
+      IlluminatiDIE_7: 5884132617811349642
+      IlluminatiDIE_8: 2120331896839928257
+      IlluminatiDIE_9: 6515742920285827827
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

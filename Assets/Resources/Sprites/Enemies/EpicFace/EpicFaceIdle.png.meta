@@ -1,0 +1,483 @@
+fileFormatVersion: 2
+guid: 5b1460b799c4f7d48b13e407ab24a4a1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 648533716249421900
+    second: EpicFaceIdle_0
+  - first:
+      213: 460630058610844781
+    second: EpicFaceIdle_1
+  - first:
+      213: -7693930363782521744
+    second: EpicFaceIdle_2
+  - first:
+      213: 996557505784279982
+    second: EpicFaceIdle_3
+  - first:
+      213: 2148628744651940977
+    second: EpicFaceIdle_4
+  - first:
+      213: -7331457748818791256
+    second: EpicFaceIdle_5
+  - first:
+      213: 2886313220863633580
+    second: EpicFaceIdle_6
+  - first:
+      213: -3026417145122326956
+    second: EpicFaceIdle_7
+  - first:
+      213: -9200061229935772273
+    second: EpicFaceIdle_8
+  - first:
+      213: -3829981244901813873
+    second: EpicFaceIdle_9
+  - first:
+      213: 4594560138094551521
+    second: EpicFaceIdle_10
+  - first:
+      213: -8330889773226279400
+    second: EpicFaceIdle_11
+  - first:
+      213: 3468695593507184986
+    second: EpicFaceIdle_12
+  - first:
+      213: -3526088256163425731
+    second: EpicFaceIdle_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EpicFaceIdle_0
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 14
+        width: 70
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4829e59afd000900800000000000000
+      internalID: 648533716249421900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_1
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 14
+        width: 72
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64ed58099c746600800000000000000
+      internalID: 460630058610844781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_2
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 14
+        width: 78
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c962c291ba93590800000000000000
+      internalID: -7693930363782521744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 14
+        width: 90
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea3758285cb74dd00800000000000000
+      internalID: 996557505784279982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_4
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 14
+        width: 95
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1742c27957671dd10800000000000000
+      internalID: 2148628744651940977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_5
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 14
+        width: 90
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4fedb650e614a90800000000000000
+      internalID: -7331457748818791256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_6
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 14
+        width: 78
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca82710059e3e0820800000000000000
+      internalID: 2886313220863633580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_7
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 14
+        width: 72
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456f4d224a10006d0800000000000000
+      internalID: -3026417145122326956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_8
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 14
+        width: 70
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8db5dd2e01d25080800000000000000
+      internalID: -9200061229935772273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 12
+        width: 69
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f811831995c29dac0800000000000000
+      internalID: -3829981244901813873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_10
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 11
+        width: 65
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1ab424a1823cf30800000000000000
+      internalID: 4594560138094551521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_11
+      rect:
+        serializedVersion: 2
+        x: 1402
+        y: 13
+        width: 69
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81eb9e3e3ebb26c80800000000000000
+      internalID: -8330889773226279400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_12
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 14
+        width: 70
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5165fca348432030800000000000000
+      internalID: 3468695593507184986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EpicFaceIdle_13
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 14
+        width: 70
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32d3bcb961d01fc0800000000000000
+      internalID: -3526088256163425731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EpicFaceIdle_0: 648533716249421900
+      EpicFaceIdle_1: 460630058610844781
+      EpicFaceIdle_10: 4594560138094551521
+      EpicFaceIdle_11: -8330889773226279400
+      EpicFaceIdle_12: 3468695593507184986
+      EpicFaceIdle_13: -3526088256163425731
+      EpicFaceIdle_2: -7693930363782521744
+      EpicFaceIdle_3: 996557505784279982
+      EpicFaceIdle_4: 2148628744651940977
+      EpicFaceIdle_5: -7331457748818791256
+      EpicFaceIdle_6: 2886313220863633580
+      EpicFaceIdle_7: -3026417145122326956
+      EpicFaceIdle_8: -9200061229935772273
+      EpicFaceIdle_9: -3829981244901813873
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
